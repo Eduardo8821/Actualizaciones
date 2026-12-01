@@ -4,7 +4,6 @@ on:
   schedule:
     # 02:00 UTC = 10:00 PM hora de Venezuela (UTC-4)
     - cron: '0 2 * * *'
-  # Permite ejecutarlo manualmente desde la pestaña Actions para probar
   workflow_dispatch:
 
 permissions:
@@ -14,20 +13,23 @@ jobs:
   publish-latest-draft:
     runs-on: ubuntu-latest
     steps:
-      - name: Buscar y publicar el borrador más reciente
+      - name: Descargar repositorio
+        uses: actions/checkout@v4
+
+      - name: Publicar borrador y actualizar updates.json
         uses: actions/github-script@v7
         with:
           script: |
+            const fs = require('fs');
             const { owner, repo } = context.repo;
-            
-            // Listar releases del repositorio
+
+            // 1. Buscar el borrador más reciente
             const { data: releases } = await github.rest.repos.listReleases({
               owner,
               repo,
               per_page: 10
             });
 
-            // Filtrar el borrador (draft) más reciente
             const draftRelease = releases.find(r => r.draft === true);
 
             if (!draftRelease) {
@@ -35,12 +37,55 @@ jobs:
               return;
             }
 
-            // Cambiar draft a false para liberar la actualización
-            await github.rest.repos.updateRelease({
+            // 2. Buscar los archivos .exe y .sig dentro del borrador
+            const exeAsset = draftRelease.assets.find(a => a.name.endsWith('.exe'));
+            const sigAsset = draftRelease.assets.find(a => a.name.endsWith('.sig'));
+
+            if (!exeAsset || !sigAsset) {
+              throw new Error('Falta subir el archivo .exe o el archivo .sig dentro del borrador del Release.');
+            }
+
+            // 3. Descargar el contenido de la firma (.sig)
+            const sigResponse = await fetch(sigAsset.url, {
+              headers: {
+                'Authorization': `Bearer ${process.env.GITHUB_TOKEN}`,
+                'Accept': 'application/octet-stream'
+              }
+            });
+            const signatureText = (await sigResponse.text()).trim();
+
+            // 4. Publicar el Release (quitar modo Draft)
+            const { data: published } = await github.rest.repos.updateRelease({
               owner,
               repo,
               release_id: draftRelease.id,
               draft: false
             });
 
-            console.log(`Release publicado exitosamente: ${draftRelease.tag_name}`);
+            const cleanVersion = published.tag_name.replace(/^v/, '');
+
+            // 5. Construir el nuevo updates.json
+            const newUpdatesJson = {
+              version: cleanVersion,
+              notes: published.body || `Actualización ${cleanVersion}`,
+              pub_date: new Date().toISOString(),
+              platforms: {
+                "windows-x86_64": {
+                  signature: signatureText,
+                  url: exeAsset.browser_download_url
+                }
+              }
+            };
+
+            fs.writeFileSync('updates.json', JSON.stringify(newUpdatesJson, null, 2));
+            console.log(`Release ${cleanVersion} publicado y updates.json generado.`);
+
+      - name: Guardar cambios de updates.json en main
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          if [[ -n $(git status -s updates.json) ]]; then
+            git add updates.json
+            git commit -m "chore: actualizar updates.json automáticamente tras publicar release"
+            git push
+          fi
