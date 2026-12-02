@@ -1,12 +1,11 @@
 {
-  "version": "1.0.18",
-  "notes": "Se corrgio una discrepancia entre Efectivo BS / Efectivo USD",
-  "pub_date": "2026-11-18T05:49:49.441Z",
+  "version": "1.0.19",
+  "notes": "Vector V12 — Actualización de Seguridad v1.0.19\r\n\r\nEn esta versión hemos reforzado la arquitectura de protección e integridad de tus datos y licencias:\r\n\r\n1) Blindaje de Licencias en la Nube: Nueva comunicación cifrada y validación aislada por terminal para proteger la autenticidad de cada suscripción.\r\n\r\n2) Protección del Núcleo del Sistema (VectorGuard): Validación nativa de hardware integrada directamente en el motor principal del sistema para mayor estabilidad y prevención contra alteraciones externas.\r\n\r\n3) Integridad de Almacenamiento Local: Cifrado reforzado de credenciales y configuraciones locales, junto con verificación automática de sincronización horaria.\r\n\r\n4) Estabilidad General: Optimización en las comprobaciones periódicas en segundo plano sin afectar el rendimiento en caja.",
+  "pub_date": "2026-12-02T02:34:12.209Z",
   "platforms": {
     "windows-x86_64": {
-      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVSZXgyejNqc1d1T0J1Y2pvSWdKQWFtMEtSNEhSekhVRS9EZzZxbDR1R3VDb3A4SXpYQWUvd2orK0NBa2I4YnFXOW9Wc014b0t5b3cyOUl3UVpTcXY2T3U0WUwzcWZ5UVFrPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk0OTgzMTE3CWZpbGU6VmVjdG9yVjEyXzEuMC4xOF94NjQtc2V0dXAuZXhlCjVsYjRSRDBVWG9EZVhURHRYcFJpM1ZuNUZvY0JqMHJYYW0zTk9ESHBjQWZ0cnoreWRpdDR0NkNXVy9wdFYvWG1wMzZFZjFSKyszeGthNTExYTNKZkNRPT0K",
-      "url": "https://github.com/Eduardo8821/Actualizaciones/releases/download/1.0.18/VectorV12_1.0.18_x64-setup.exe"
+      "signature": "{\r\n  \"message\": \"Bad credentials\",\r\n  \"documentation_url\": \"https://docs.github.com/rest\",\r\n  \"status\": \"401\"\r\n}",
+      "url": "https://github.com/Eduardo8821/Actualizaciones/releases/download/untagged-b14c5a49111b83a33ef7/VectorV12_1.0.19_x64-setup.exe"
     }
   }
 }
-
