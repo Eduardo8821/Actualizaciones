@@ -5,7 +5,7 @@
   "platforms": {
     "windows-x86_64": {
       "signature": "{\r\n  \"message\": \"Bad credentials\",\r\n  \"documentation_url\": \"https://docs.github.com/rest\",\r\n  \"status\": \"401\"\r\n}",
-      "url": "https://github.com/Eduardo8821/Actualizaciones/releases/download/untagged-b14c5a49111b83a33ef7/VectorV12_1.0.19_x64-setup.exe"
+      "url": "https://github.com/Eduardo8821/Actualizaciones/releases/download/1.0.19/VectorV12_1.0.19_x64-setup.exe"
     }
   }
 }
