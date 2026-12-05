@@ -4,7 +4,7 @@
   "pub_date": "2026-12-02T02:34:12.209Z",
   "platforms": {
     "windows-x86_64": {
-      "signature": "{\r\n  \"message\": \"Bad credentials\",\r\n  \"documentation_url\": \"https://docs.github.com/rest\",\r\n  \"status\": \"401\"\r\n}",
+      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVSZXgyejNqc1d1T0ZBd29USTc1SUhiazhoeGVLOVJyNDZodlQ2QjZNZlpkZHFaZ3NPcTdPUmJ2dWNFUC9MdXpPSlU3NzdrWEhuQWcwbmk0MTJQZ2JHdHVSMkNhV01FZmdrPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk2MjMwMjE1CWZpbGU6VmVjdG9yVjEyXzEuMC4xOV94NjQtc2V0dXAuZXhlClVubkxJWnh5R0sxL2F4c2F1Q1p4SzlWWHc5MkZ4ZGkwNUsyTEpET1N1b0dJN25oNzM2cXgrdjVIdDdkcmlOVXY1Z1ZCK2VCelhscTVPRStodEtJOUFBPT0K",
       "url": "https://github.com/Eduardo8821/Actualizaciones/releases/download/1.0.19/VectorV12_1.0.19_x64-setup.exe"
     }
   }
